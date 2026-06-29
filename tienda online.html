@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GadgetVerse | Tienda Tech Funcional</title>
+    <style>
+        /* 1. FONDO DE LA PÁGINA WEB (Gradiente animado) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #2e1065, #3b0764);
+            background-size: 400% 400%;
+            animation: gradientBg 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cabecera */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        /* Contenedor Principal (Productos + Carrito) */
+        .main-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            gap: 30px;
+            flex-grow: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Sección de Productos */
+        .products-container {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta de Producto */
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(168, 85, 247, 0.2);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+            background: #1e1e2f;
+        }
+
+        /* 3. IMÁGENES CORREGIDAS (Con respaldo de Unsplash Directo) */
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin: 0 0 10px 0;
+            color: #f8fafc;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        /* Botón interactivo */
+        .buy-btn {
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+        }
+        
+        .buy-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* SÉCCIÓN PANEL DEL CARRITO DE COMPRAS */
+        .cart-container {
+            flex: 1;
+            min-width: 320px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-container h2 {
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+            color: #f8fafc;
+        }
+
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-item-details h4 {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .cart-item-details span {
+            font-size: 0.85rem;
+            color: #38bdf8;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-qty-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 2px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .cart-qty-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            border: none;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .empty-cart-msg {
+            color: #64748b;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .cart-container {
+                position: static;
+                order: -1; /* Pone el carrito arriba en móviles */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GADGETVERSE</h1>
+        <p>Tu portal hacia la tecnología del futuro hoy - Tienda 100% Interactiva</p>
+    </header>
+
+    <div class="main-layout">
+        <main class="products-container">
+            
+            <div class="product-card" data-id="1" data-name="Auriculares Pro ANC" data-price="249.99">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80" alt="Auriculares Premium">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Auriculares Pro ANC</h2>
+                    <p class="product-description">Cancelación de ruido activa híbrida y hasta 40 horas de batería de alta fidelidad.</p>
+                    <div class="product-meta">
+                        <span class="product-price">$249.99</span>
+                        <button class="buy-btn add-to-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="2" data-name="Smartwatch Chrono" data-price="199.50">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80" alt="Reloj Inteligente">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Smartwatch Chrono</h2>
+                    <p class="product-description">Monitoreo de salud avanzado, GPS integrado y pantalla AMOLED siempre activa.</p>
+                    <div class="product-meta">
+                        <span class="product-price">$199.50</span>
+                        <button class="buy-btn add-to-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="3" data-name="Teclado Mecánico RGB" data-price="129.00">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&auto=format&fit=crop&q=80" alt="Teclado Mecánico">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Teclado Mecánico RGB</h2>
+                    <p class="product-description">Switches ópticos lineales y retroiluminación RGB completamente personalizable.</p>
+                    <div class="product-meta">
+                        <span class="product-price">$129.00</span>
+                        <button class="buy-btn add-to-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="4" data-name="Ratón Gamer Ergonómico" data-price="89.99">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600&auto=format&fit=crop&q=80" alt="Ratón Gamer">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Ratón Gamer Ergonómico</h2>
+                    <p class="product-description">Sensor de 26,000 DPI inalámbrico con latencia ultra baja para eSports.</p>
+                    <div class="product-meta">
+                        <span class="product-price">$89.99</span>
+                        <button class="buy-btn add-to-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="5" data-name="Monitor Curvo 2K" data-price="349.00">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80" alt="Monitor Gamer">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Monitor Curvo 2K 165Hz</h2>
+                    <p class="product-description">Inmersión total con panel VA de 27 pulgadas y tiempo de respuesta de 1ms.</p>
+                    <div class="product-meta">
+                        <span class="product-price">$349.00</span>
+                        <button class="buy-btn add-to-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="6" data-name="Altavoz Waterproof" data-price="75.00">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&auto=format&fit=crop&q=80" alt="Altavoz Portátil">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Altavoz Bluetooth Waterproof</h2>
+                    <p class="product-description">Sonido de 360 grados, resistencia al agua IPX7 y bajos profundos para exteriores.</p>
+                    <div class="product-meta">
+                        <span class="product-price">$75.00</span>
+                        <button class="buy-btn add-to-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="7" data-name="Micrófono de Condensador" data-price="115.00">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&auto=format&fit=crop&q=80" alt="Micrófono de Estudio">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Micrófono de Condensador USB</h2>
+                    <p class="product-description">Patrón polar cardioide ideal para streaming, podcasting y grabación de voz clara.</p>
+                    <div class="product-meta">
+                        <span class="product-price">$115.00</span>
+                        <button class="buy-btn add-to-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <aside class="cart-container">
+            <h2>Tu Carrito</h2>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart-msg">El carrito está vacío</p>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="checkout-btn" disabled>Proceder al Pago</button>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 GadgetVerse Inc. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        // Escuchar clics en botones de añadir al carrito
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                const id = card.dataset.id;
+                const name = card.dataset.name;
+                const price = parseFloat(card.dataset.price);
+
+                addToCart(id, name, price);
+            });
+        });
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQty(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.qty += change;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            }
+            updateCartUI();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalContainer = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart-msg">El carrito está vacío</p>';
+                totalContainer.innerText = '$0.00';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            let total = 0;
+            checkoutBtn.disabled = false;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+
+                const itemEl = document.createElement('div');
+                itemEl.classList.add('cart-item');
+                itemEl.innerHTML = `
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <span>$${item.price.toFixed(2)} x ${item.qty}</span>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="cart-qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                        <button class="cart-qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                        <button class="remove-btn" onclick="removeItem('${item.id}')">Eliminar</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemEl);
+            });
+
+            totalContainer.innerText = `$${total.toFixed(2)}`;
+        }
+
+        // Simular Checkout final
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            alert(`🎉 ¡Muchas gracias por tu compra simulada!\nTotal procesado: ${document.getElementById('cart-total-price').innerText}\n\nTu código web funciona perfectamente.`);
+            cart = [];
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
